@@ -1,15 +1,15 @@
-# inViewport [![devDependency Status](http://img.shields.io/david/dev/vvo/in-viewport.svg?style=flat-square)](https://david-dm.org/vvo/in-viewport#info=devDependencies)
+# zig
 
 Know when an element is in the window viewport or a custom viewport.
 
-[![Selenium Test Status](https://saucelabs.com/browser-matrix/in-viewportvvo.svg)](https://saucelabs.com/u/in-viewportvvo)
+[![Selenium Test Status](https://saucelabs.com/browser-matrix/zigvvo.svg)](https://saucelabs.com/u/zigvvo)
 
 ## API
 
 ### Immediate result
 
 ```js
-var inViewport = require('in-viewport');
+var inViewport = require('zig');
 var elem = document.getElementById('myFancyDiv');
 
 var isInViewport = inViewport(elem); // returns `true` or `false`
@@ -22,7 +22,7 @@ alert('myFancyDiv is ' + isInViewport ? 'visible' : 'not visible' + ' in the win
 We watch for your element to enters the viewport and call your callback when it does.
 
 ```js
-var inViewport = require('in-viewport');
+var inViewport = require('zig');
 var elem = document.getElementById('myFancyDiv');
 
 inViewport(elem, visible);
@@ -40,7 +40,7 @@ The callback is called only one time, when the `element` is in the viewport for 
 At any time you can rewatch or stop watching, by using the `watch` and ` dispose` API.
 
 ```js
-var inViewport = require('in-viewport');
+var inViewport = require('zig');
 var elem = document.getElementById('myFancyDiv');
 var count = 0;
 var timer;
@@ -65,7 +65,7 @@ By default, we use the current window as the reference viewport.
 But you can also specify another element as a reference viewport.
 
 ```js
-var inViewport = require('in-viewport');
+var inViewport = require('zig');
 var customContainer = document.getElementById('myFancyContainer');
 var elem = document.getElementById('myFancyDiv');
 
@@ -86,7 +86,7 @@ But maybe you want to know when your element is **soon-to-be-shown** in the view
 Use the `offset` param for that!
 
 ```js
-var inViewport = require('in-viewport');
+var inViewport = require('zig');
 var elem = document.getElementById('myFancyDiv');
 
 inViewport(elem, { offset: 300 }, visible);
@@ -105,7 +105,7 @@ Currently, scroll and resize events are called every 15ms, but there are situati
 You can change that with `debounce` param.
 
 ```js
-var inViewport = require('in-viewport');
+var inViewport = require('zig');
 var elem = document.getElementById('myFancyDiv');
 
 inViewport(elem, { debounce: 300 }, visible);
@@ -122,7 +122,7 @@ By default, inViewport does a failsafe to handle display manipulation that does 
 One of the situations where this is useful is when you have a hidden parent containing elements; when the parent becomes visible, we have no event that the children became visible. If you handle cases like this by yourself in different part of your codebase (e.g. you have callback which is active when parent becomse visible), you can turn it off with `failsafe` param.
 
 ```js
-var inViewport = require('in-viewport');
+var inViewport = require('zig');
 var elem = document.getElementById('myFancyDiv');
 
 inViewport(elem, { failsafe: false }, visible);
@@ -142,12 +142,12 @@ Otherwise it may fail on old browsers.
 We check for newly visible elements on `scroll` or `resize`.
 
 We use [MutationObserver](https://developer.mozilla.org/en-US/docs/Web/API/MutationObserver) to listen for newly added DOM nodes that were previously
-registered with in-viewport.
+registered with zig.
 
 MutationObserver is not compatible with old browsers.
 
 That is why, if you need old browsers full compatibility, you should call
-in-viewport after inserting elements in the DOM.
+zig after inserting elements in the DOM.
 
 ## Use cases
 
@@ -176,7 +176,7 @@ Browse to [http://localhost:8080/__zuul](http://localhost:8080/__zuul).
 
 ## Building
 
-We provide a pre-built version of `in-viewport` in `build/in-viewport.min.js`.
+We provide a pre-built version of `zig` in `build/zig.min.js`.
 
 But you can build your own:
 
@@ -184,7 +184,7 @@ But you can build your own:
 npm run build
 ```
 
-You get the build in `build/in-viewport.min.js`.
+You get the build in `build/zig.min.js`.
 
 Please consider using [browserify](https://github.com/substack/node-browserify).
 
